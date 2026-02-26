@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Searcher</title>
+    <style>
+        /* Phase 2: Global styles and professional color palette */
+        :root {
+            --bg-color: #f4f7f6;
+            --primary-color: #2563eb;
+            --text-color: #1f2937;
+            --card-bg: #ffffff;
+            --border-color: #e5e7eb;
+            --secondary-text: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 1.875rem;
+            font-weight: 700;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Search Section */
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .search-input-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .search-input-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--secondary-text);
+        }
+
+        .search-input-group input {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input-group input:focus {
+            border-color: var(--primary-color);
+            ring: 2px solid var(--primary-color);
+        }
+
+        /* Job Grid */
+        #job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .job-card .company {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .job-card .location {
+            font-size: 0.875rem;
+            color: var(--secondary-text);
+            margin-bottom: 1rem;
+        }
+
+        .job-card .tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 9999px;
+            background: #eff6ff;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .tag.remote {
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        /* Empty State */
+        #empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--secondary-text);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: var(--secondary-text);
+            font-size: 0.875rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .search-container {
+                flex-direction: column;
+            }
+            #job-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-text);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>JobSearcher</h1>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-input-group">
+                    <label for="keyword-search">Search Jobs</label>
+                    <input type="text" id="keyword-search" placeholder="Job title, keywords, or company">
+                </div>
+                <div class="search-input-group">
+                    <label for="location-search">Location</label>
+                    <input type="text" id="location-search" placeholder="City, state, or remote">
+                </div>
+            </div>
+        </section>
+
+        <section id="job-grid-section">
+            <div id="job-grid">
+                <!-- Job cards will be injected here -->
+            </div>
+            <div id="empty-state" style="display: none;">
+                <p>No jobs found matching your criteria.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="job-modal">
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div id="modal-body">
+                <!-- Job details will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 JobSearcher. Professional Job Discovery.</p>
+    </footer>
+
+    <script>
+        // Phase 3: Logic Implementation
+        const JOBS_DATA = [
+            {
+                id: 1,
+                title: "Senior Frontend Engineer",
+                company: "TechFlow",
+                location: "Remote",
+                type: "Full-time",
+                description: "We are looking for a Senior Frontend Engineer proficient in React and modern CSS to build scalable web applications.",
+                tags: ["Remote", "Full-time"]
+            },
+            {
+                id: 2,
+                title: "Product Designer",
+                company: "Creative Studio",
+                location: "New York, NY",
+                type: "Full-time",
+                description: "Join our design team to create beautiful and intuitive user experiences for our global clients.",
+                tags: ["On-site", "Full-time"]
+            },
+            {
+                id: 3,
+                title: "Backend Developer",
+                company: "DataSync",
+                location: "Austin, TX",
+                type: "Contract",
+                description: "Help us scale our Node.js microservices and improve data processing pipelines.",
+                tags: ["Hybrid", "Contract"]
+            },
+            {
+                id: 4,
+                title: "UX Researcher",
+                company: "UserFirst",
+                location: "Remote",
+                type: "Full-time",
+                description: "Conduct user research and usability testing to inform our product roadmap.",
+                tags: ["Remote", "Full-time"]
+            },
+            {
+                id: 5,
+                title: "Mobile App Developer",
+                company: "AppWorks",
+                location: "San Francisco, CA",
+                type: "Full-time",
+                description: "Build high-performance iOS and Android applications using Flutter or React Native.",
+                tags: ["On-site", "Full-time"]
+            },
+            {
+                id: 6,
+                title: "DevOps Engineer",
+                company: "CloudScale",
+                location: "Seattle, WA",
+                type: "Full-time",
+                description: "Manage our AWS infrastructure and CI/CD pipelines for maximum reliability.",
+                tags: ["Hybrid", "Full-time"]
+            },
+            {
+                id: 7,
+                title: "Marketing Manager",
+                company: "Growthly",
+                location: "Remote",
+                type: "Full-time",
+                description: "Lead our digital marketing efforts and drive user acquisition through various channels.",
+                tags: ["Remote", "Full-time"]
+            },
+            {
+                id: 8,
+                title: "Data Scientist",
+                company: "Insight Analytics",
+                location: "Boston, MA",
+                type: "Full-time",
+                description: "Analyze large datasets to extract meaningful insights and build predictive models.",
+                tags: ["On-site", "Full-time"]
+            }
+        ];
+
+        const jobGrid = document.getElementById('job-grid');
+        const emptyState = document.getElementById('empty-state');
+        const keywordSearch = document.getElementById('keyword-search');
+        const locationSearch = document.getElementById('location-search');
+        const modal = document.getElementById('job-modal');
+        const modalBody = document.getElementById('modal-body');
+        const closeModal = document.getElementById('close-modal');
+
+        function renderJobs(filteredJobs) {
+            jobGrid.innerHTML = '';
+            
+            if (filteredJobs.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            filteredJobs.forEach(job => {
+                const card = document.createElement('div');
+                card.className = 'job-card';
+                card.innerHTML = `
+                    <div class="company">${job.company}</div>
+                    <h2>${job.title}</h2>
+                    <div class="location">${job.location}</div>
+                    <div class="tags">
+                        ${job.tags.map(tag => `<span class="tag ${tag.toLowerCase() === 'remote' ? 'remote' : ''}">${tag}</span>`).join('')}
+                    </div>
+                `;
+                card.addEventListener('click', () => openJobDetail(job));
+                jobGrid.appendChild(card);
+            });
+        }
+
+        function filterJobs() {
+            const keyword = keywordSearch.value.toLowerCase();
+            const location = locationSearch.value.toLowerCase();
+
+            const filtered = JOBS_DATA.filter(job => {
+                const matchesKeyword = job.title.toLowerCase().includes(keyword) || 
+                                      job.company.toLowerCase().includes(keyword) ||
+                                      job.description.toLowerCase().includes(keyword);
+                const matchesLocation = job.location.toLowerCase().includes(location);
+                return matchesKeyword && matchesLocation;
+            });
+
+            renderJobs(filtered);
+        }
+
+        function openJobDetail(job) {
+            modalBody.innerHTML = `
+                <div class="company" style="color: var(--primary-color); font-weight: 600; margin-bottom: 0.5rem;">${job.company}</div>
+                <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">${job.title}</h2>
+                <div class="location" style="color: var(--secondary-text); margin-bottom: 1.5rem;">${job.location} | ${job.type}</div>
+                <div class="description" style="margin-bottom: 2rem;">
+                    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">About the role</h3>
+                    <p>${job.description}</p>
+                </div>
+                <button style="background: var(--primary-color); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; width: 100%;">Apply Now</button>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        keywordSearch.addEventListener('input', filterJobs);
+        locationSearch.addEventListener('input', filterJobs);
+        
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Initial render
+        renderJobs(JOBS_DATA);
+    </script>
+</body>
+</html>

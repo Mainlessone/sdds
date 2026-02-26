@@ -1,0 +1,249 @@
+
+Running 48 tests using 5 workers
+
+[1A[2K[1/48] [chromium] › tests/feature.spec.ts:29:7 › Job Searcher Tool › Search by Keyword
+[1A[2K[2/48] [chromium] › tests/feature.spec.ts:46:7 › Job Searcher Tool › Filter by Location
+[1A[2K[3/48] [chromium] › tests/feature.spec.ts:60:7 › Job Searcher Tool › Combined Search and Location Filter
+[1A[2K[4/48] [chromium] › tests/feature.spec.ts:9:7 › Job Searcher Tool › Page Title and Header
+[1A[2K[5/48] [chromium] › tests/feature.spec.ts:15:7 › Job Searcher Tool › Initial Job Grid Load
+[1A[2K  1) [chromium] › tests/feature.spec.ts:15:7 › Job Searcher Tool › Initial Job Grid Load ───────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K  2) [chromium] › tests/feature.spec.ts:60:7 › Job Searcher Tool › Combined Search and Location Filter 
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K  3) [chromium] › tests/feature.spec.ts:46:7 › Job Searcher Tool › Filter by Location ──────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K  4) [chromium] › tests/feature.spec.ts:29:7 › Job Searcher Tool › Search by Keyword ───────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K  5) [chromium] › tests/feature.spec.ts:9:7 › Job Searcher Tool › Page Title and Header ────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[6/48] [chromium] › tests/jobsearcher.spec.ts:18:7 › Job Searcher Application › should display initial set of jobs
+[1A[2K[7/48] [chromium] › tests/feature.spec.ts:77:7 › Job Searcher Tool › Job Detail View
+[1A[2K[8/48] [chromium] › tests/feature.spec.ts:108:7 › Job Searcher Tool › Mobile Responsiveness
+[1A[2K[9/48] [chromium] › tests/feature.spec.ts:96:7 › Job Searcher Tool › Empty State Message
+[1A[2K[10/48] [chromium] › tests/jobsearcher.spec.ts:11:7 › Job Searcher Application › should have the correct page title and header
+[1A[2K  6) [chromium] › tests/feature.spec.ts:108:7 › Job Searcher Tool › Mobile Responsiveness ──────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K  7) [chromium] › tests/feature.spec.ts:77:7 › Job Searcher Tool › Job Detail View ─────────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[11/48] [chromium] › tests/jobsearcher.spec.ts:52:7 › Job Searcher Application › should show empty state when no jobs match
+[1A[2K  8) [chromium] › tests/feature.spec.ts:96:7 › Job Searcher Tool › Empty State Message ─────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[12/48] [chromium] › tests/jobsearcher.spec.ts:77:7 › Job Searcher Application › should close modal when close button is clicked
+[1A[2K[13/48] [chromium] › tests/jobsearcher.spec.ts:86:7 › Job Searcher Application › should have responsive design (mobile)
+[1A[2K[14/48] [chromium] › tests/jobsearcher.spec.ts:24:7 › Job Searcher Application › should filter jobs by keyword
+[1A[2K[15/48] [chromium] › tests/jobsearcher.spec.ts:38:7 › Job Searcher Application › should filter jobs by location
+[1A[2K[16/48] [chromium] › tests/jobsearcher.spec.ts:64:7 › Job Searcher Application › should open job detail modal when a card is clicked
+[1A[2K[17/48] [firefox] › tests/feature.spec.ts:9:7 › Job Searcher Tool › Page Title and Header
+[1A[2K[18/48] [firefox] › tests/feature.spec.ts:15:7 › Job Searcher Tool › Initial Job Grid Load
+[1A[2K[19/48] [firefox] › tests/feature.spec.ts:29:7 › Job Searcher Tool › Search by Keyword
+[1A[2K[20/48] [firefox] › tests/feature.spec.ts:60:7 › Job Searcher Tool › Combined Search and Location Filter
+[1A[2K[21/48] [firefox] › tests/feature.spec.ts:46:7 › Job Searcher Tool › Filter by Location
+[1A[2K  9) [firefox] › tests/feature.spec.ts:9:7 › Job Searcher Tool › Page Title and Header ─────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Invalid url: "/"
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K  10) [firefox] › tests/feature.spec.ts:15:7 › Job Searcher Tool › Initial Job Grid Load ───────────
+
+    Error: page.goto: Protocol error (Page.navigate): Invalid url: "/"
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[22/48] [firefox] › tests/feature.spec.ts:77:7 › Job Searcher Tool › Job Detail View
+[1A[2K  11) [firefox] › tests/feature.spec.ts:29:7 › Job Searcher Tool › Search by Keyword ───────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Invalid url: "/"
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[23/48] [firefox] › tests/feature.spec.ts:96:7 › Job Searcher Tool › Empty State Message
+[1A[2K  12) [firefox] › tests/feature.spec.ts:60:7 › Job Searcher Tool › Combined Search and Location Filter 
+
+    Error: page.goto: Protocol error (Page.navigate): Invalid url: "/"
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[24/48] [firefox] › tests/feature.spec.ts:108:7 › Job Searcher Tool › Mobile Responsiveness
+[1A[2K  13) [firefox] › tests/feature.spec.ts:46:7 › Job Searcher Tool › Filter by Location ──────────────
+
+    Error: page.goto: Protocol error (Page.navigate): Invalid url: "/"
+    Call log:
+    [2m  - navigating to "/", waiting until "load"[22m
+
+
+      4 |   test.beforeEach(async ({ page }) => {
+      5 |     // Assuming the application is served at the root
+    > 6 |     await page.goto('/');
+        |                ^
+      7 |   });
+      8 |
+      9 |   test('Page Title and Header', async ({ page }) => {
+        at /Users/vyacheslav/Desktop/succ/sddds/tests/feature.spec.ts:6:16
+
+
+[1A[2K[25/48] [firefox] › tests/jobsearcher.spec.ts:11:7 › Job Searcher Application › should have the correct page title and header
